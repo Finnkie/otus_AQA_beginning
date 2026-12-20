@@ -60,14 +60,4 @@ allure serve allure-results
 
 Прогнать только часть: `docker run --rm otus-autotests pytest tests/api`.
 
-# CI/CD (GitLab)
-
-`.gitlab-ci.yml`: пайплайн из трёх стадий —
-1. **build** — образ собирается и пушится в GitLab Container Registry;
-2. **test** — `api-tests` и `ui-tests` идут параллельно внутри этого образа
-   (артефакты: `allure-results/api` и `allure-results/ui`, собираются всегда, даже при падении);
-3. **report** — единый отчёт Allure (API + UI) артефактом, а на дефолтной ветке —
-   публикация в GitLab Pages (адрес: **Deploy → Pages** в интерфейсе GitLab).
-
-Требования к раннеру: docker executor с включённым Docker-in-Docker для стадии build.
 
