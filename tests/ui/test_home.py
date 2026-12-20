@@ -1,5 +1,3 @@
-"""Навигация и футер: главная страница, меню, подписка."""
-
 import re
 
 import allure
@@ -12,7 +10,7 @@ from utils.ui.pages.products import ProductsPage
 pytestmark = allure.feature("UI Магазин: навигация")
 
 
-@allure.title("Главная страница открывается: логотип и категории на месте")
+@allure.title("Главная страница прогружается")
 @pytest.mark.smoke
 def test_home_page_opens(page):
     home = HomePage(page).open("/")
