@@ -1,14 +1,11 @@
 # Автотесты: UI интернет-магазина (Playwright) + API сервиса аренды жилья (requests)
 
-Выпускной проект: 10+ базовых UI-тестов [automationexercise.com](https://automationexercise.com/)
-и ~40 API-сценариев [restful-booker](https://restful-booker.herokuapp.com/apidoc/index.html).
-
-## Структура
+# Структура
 
 ```
-settings.py            # URL сервисов, креды, DEFAULT_HEADERS
-utils/api/             # HTTP-клиент на requests + доменный BookingClient + Faker-фабрики
-utils/ui/              # Page Object'ы для Playwright (BasePage + страницы)
+settings.py            # URL сервисов
+utils/api/             # HTTP-клиент на requests +Faker-фабрики
+utils/ui/              # Page Object для Playwright
 tests/api/positive     # позитивные API-тесты
 tests/api/negative     # негативные API-тесты
 tests/api/schemas      # pydantic-схемы ответов
@@ -16,7 +13,7 @@ tests/ui/              # UI-тесты магазина
 run.sh                 # полный прогон + allure serve
 ```
 
-## Установка
+# Установка
 
 ```bash
 python3 -m venv .venv
@@ -26,7 +23,7 @@ python3 -m venv .venv
 
 Для отчётов нужен Allure CLI: `npm i -g allure-commandline`.
 
-## Запуск
+# Запуск
 
 ```bash
 .venv/bin/python -m pytest tests            # всё: API + UI
@@ -40,11 +37,11 @@ python3 -m venv .venv
 поэтому отчёт можно открыть в любой момент: `allure serve allure-results`.
 Свежий отчёт с нуля: `rm -rf allure-results` перед прогоном.
 
-## Маркеры
+# Маркеры
 
 `smoke` — ключевые проверки, `positive` / `negative` — разделение API-сценариев.
 
-## Docker (независимо от окружения ПК)
+# Docker (независимо от окружения ПК)
 
 Нужен только Docker — Python, зависимости и Chromium уже внутри образа
 (база `mcr.microsoft.com/playwright/python`, версия совпадает с `requirements.txt`).
@@ -53,7 +50,7 @@ python3 -m venv .venv
 ./docker.sh        # сборка + прогон всех тестов + allure serve
 ```
 
-Вручную:
+Команды для ручного запуска:
 
 ```bash
 docker build -t otus-autotests .
@@ -62,9 +59,8 @@ allure serve allure-results
 ```
 
 Прогнать только часть: `docker run --rm otus-autotests pytest tests/api`.
-URL сервисов переопределяются переменными окружения `API_BASE_URL` / `UI_BASE_URL`.
 
-## CI/CD (GitLab)
+# CI/CD (GitLab)
 
 `.gitlab-ci.yml`: пайплайн из трёх стадий —
 1. **build** — образ собирается и пушится в GitLab Container Registry;
