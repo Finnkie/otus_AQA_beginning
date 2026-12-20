@@ -1,0 +1,10 @@
+# Общее окружение для api и ui тестирования
+requests>=2.34
+pytest>=9.1
+pydantic>=2.14
+Faker>=40.69
+allure-pytest>=2.16
+playwright==1.65.3
+pytest-playwright>=0.10
+
+# после установки playwright: playwright install chromium

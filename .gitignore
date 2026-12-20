@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- автотесты: отчёты и артефакты браузера ---
+allure-results/
+test-results/
